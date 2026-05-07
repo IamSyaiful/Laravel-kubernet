@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: laravel-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: laravel
+  template:
+    metadata:
+      labels:
+        app: laravel
+    spec:
+      containers:
+      - name: laravel
+        image: laravel-app:v2
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+        env:
+        - name: DB_HOST
+          value: mysql 
+        - name: DB_DATABASE
+          value: laravel_app
+        - name: DB_USERNAME
+          value: laravel_user
+        - name: DB_PASSWORD
+          value: "123"
